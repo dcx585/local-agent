@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.minis.localagent'
+    compileSdk 34
+    def envVerName = System.getenv("VERSION_NAME")
+    def envVerCode = System.getenv("VERSION_CODE")
+    defaultConfig {
+        applicationId "com.minis.localagent"
+        minSdk 26
+        targetSdk 34
+        versionCode envVerCode ? envVerCode.toInteger() : 1
+        versionName envVerName ?: "0.0.0-dev"
+    }
+    signingConfigs { release {
+        storeFile file(System.getenv("KEYSTORE_FILE") ?: project.rootProject.file("missing.keystore"))
+        storePassword System.getenv("KEYSTORE_PASSWORD")
+        keyAlias "localagent"
+        keyPassword System.getenv("KEYSTORE_PASSWORD")
+    } }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
